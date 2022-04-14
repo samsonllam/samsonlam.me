@@ -1,0 +1,67 @@
+---
+title: 'MacOS Start Setup for Development'
+date: '2018-07-25'
+lastmod: '2022-04-14'
+tags: ['macos', 'setup', 'development']
+draft: false
+summary: 'MacOS Start Setup for Development'
+images: ['/static/images/data-visualization-seaborn/pairplot.png']
+---
+
+# Homebrew
+
+![](/static/images/macos-setup-for-development/brew.png)
+Homebrew is a free and open-source software package management system that simplifies the installation of software on Apple's macOS operating system.
+
+```bash
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
+# NVM
+
+![](/static/images/macos-setup-for-development/nvm.jpg)
+Node Version Manager - Simple bash script to manage multiple active node.js versions
+
+```shell
+brew install nvm
+
+mkdir ~/.nvm #create NVM's working directory
+
+#add the following to ~/.bash_profil
+export NVM_DIR="$HOME/.nvm"
+. "/usr/local/opt/nvm/nvm.sh"
+
+#install Node.js latest version
+nvm install node
+nvm use node
+
+#install Node.js LTS version
+nvm install --lts
+nvm use --lts
+```
+
+# NPM
+
+![](/static/images/macos-setup-for-development/npm.jpg)
+npm is the package manager for JavaScript and the world’s largest software registry. Discover packages of reusable code — and assemble them in powerful new ways.
+
+```shell
+brew install npm
+```
+
+# Git
+
+![](/static/images/macos-setup-for-development/git.png)
+Git is a free and open source distributed version control system designed to handle everything from small to very large projects with speed and efficiency.
+
+```shell
+brew install git
+```
+
+# Reference
+
+- [Homebrew Official Website](https://brew.sh/)
+- [Homebrew - Wikipedia](<https://en.wikipedia.org/wiki/Homebrew_(package_management_software)>)
+- [nvm github Repository](https://github.com/creationix/nvm)
+- [npm Official Website](https://www.npmjs.com/)
+- [Git Official Website](https://git-scm.com/)

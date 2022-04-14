@@ -1,16 +1,16 @@
 ---
-name: Tails Azimuth
-avatar: /static/images/avatar.png
-occupation: Professor of Atmospheric Science
-company: Stanford University
-email: address@yoursite.com
-twitter: https://twitter.com/Twitter
-linkedin: https://www.linkedin.com
-github: https://github.com
+name: Samson Lam
+avatar: /static/images/samsonfplam.jpeg
+occupation: Full Stack Engineer
+company: FWD Group
+email: samson.fp.lam@gmail.com
+# twitter: https://twitter.com/Twitter
+linkedin: https://www.linkedin.com/in/samson-lam/
+github: https://github.com/samsonllam
 ---
 
-Tails Azimuth is a professor of atmospheric sciences at the Stanford AI Lab. His research interests includes complexity modelling of tailwinds, headwinds and crosswinds.
+Mr. Samson Lam received his Bachelor of Engineering degree in Computer Science from The University of Hong Kong. To solidify his profession in entrepreneurship, Samson completed his Executive MBA Program at The University of Chicago Booth School of Business.
 
-He leads the clean energy group which develops 3D air pollution-climate models, writes differential equation solvers, and manufactures titanium plated air ballons. In his free time he bakes raspberry pi.
+While pursuing his BEng degrees, Samson worked as a full-stack engineer at FWD and software engineer at JPMorgan where he gained valuable technical experience. He won over 30 honors & awards and received more than 20 certifications. With his outstanding performance, Samson was selected as the “Best Ambassador of the Year” in Microsoft.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed neque elit, tristique placerat feugiat ac, facilisis vitae arcu. Proin eget egestas augue. Praesent ut sem nec arcu pellentesque aliquet. Duis dapibus diam vel metus tempus vulputate.
+Samson loves sharing his experience with people. He is happy to share and exchange ideas. Apart from working, Samson was selected as a Hong Kong representative to share the learning process in front of thousands of experts at the Microsoft Asia MSP Summit in Taiwan.
