@@ -20,4 +20,4 @@ This a personal blog and portfolio website.
 
 # Credit
 
-[Tailwind nextjs starter blog template](https://github.com/timlrx/tailwind-nextjs-starter-blog) © [Timothy](https://www.timlrx.com/)
+[Tailwind nextjs starter blog template](https://github.com/timlrx/tailwind-nextjs-starter-blog) © [timlrx](https://www.timlrx.com/)
