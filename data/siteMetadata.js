@@ -13,7 +13,7 @@ const siteMetadata = {
   email: 'samson.fp.lam@gmail.com',
   github: 'https://github.com/samsonllam',
   // twitter: 'https://twitter.com/Twitter',
-  facebook: 'https://facebook.com',
+  // facebook: 'https://facebook.com',
   youtube: 'https://www.youtube.com/c/Samson三神',
   linkedin: 'https://www.linkedin.com/in/samson-lam/',
   locale: 'en-US',
