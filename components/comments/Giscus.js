@@ -7,13 +7,6 @@ const Giscus = ({ mapping }) => {
   const { theme, resolvedTheme } = useTheme()
   const COMMENTS_ID = 'comments-container'
 
-  console.log({
-    repo: process.env.NEXT_PUBLIC_GISCUS_REPO,
-    repositoryId: process.env.NEXT_PUBLIC_GISCUS_REPOSITORY_ID,
-    category: process.env.NEXT_PUBLIC_GISCUS_CATEGORY,
-    categoryId: process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID,
-  })
-
   useEffect(() => {
     const commentsTheme =
       siteMetadata.comment.giscusConfig.themeURL === ''
