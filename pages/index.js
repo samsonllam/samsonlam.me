@@ -32,7 +32,7 @@ export default function Home({ posts }) {
           </p>
           <div className="flex flex-wrap space-x-5">
             {hashtags.map((hashtag) => (
-              <div key={hashtag} className="rounded-xl bg-primary-500 px-2">
+              <div key={hashtag} className="rounded-full bg-primary-500 px-2">
                 #{hashtag}
               </div>
             ))}
