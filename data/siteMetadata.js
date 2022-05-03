@@ -4,7 +4,7 @@ const siteMetadata = {
   headerTitle: 'SamsonBlog',
   description: 'A personal blog and portfolio website by Samson.',
   language: 'en-us',
-  theme: 'system', // system, dark or light
+  theme: 'dark', // system, dark or light
   siteUrl: 'https://www.samsonlam.me/',
   siteRepo: 'https://github.com/samsonllam/SamsonBlog',
   siteLogo: '/static/images/logo.png',
