@@ -5,7 +5,7 @@ const siteMetadata = {
   description: 'A personal blog and portfolio website by Samson.',
   language: 'en-us',
   theme: 'dark', // system, dark or light
-  siteUrl: 'https://www.samsonlam.me/',
+  siteUrl: 'https://www.samsonlam.me',
   siteRepo: 'https://github.com/samsonllam/SamsonBlog',
   siteLogo: '/static/images/logo.png',
   image: '/static/images/samsonfplam.jpeg',
@@ -16,7 +16,7 @@ const siteMetadata = {
   // facebook: 'https://facebook.com',
   youtube: 'https://www.youtube.com/c/Samson三神',
   linkedin: 'https://www.linkedin.com/in/samson-lam/',
-  hashtags: ['Full Stack Engineer', 'Entrepreneur', 'Innovation Lab'],
+  hashtags: ['Full Stack Developer', 'Designer', 'Entrepreneur'],
   locale: 'en-US',
   analytics: {
     // If you want to use an analytics provider you have to add it to the
