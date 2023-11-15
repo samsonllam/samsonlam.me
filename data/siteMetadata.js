@@ -16,7 +16,7 @@ const siteMetadata = {
   // facebook: 'https://facebook.com',
   youtube: 'https://www.youtube.com/c/Samson三神',
   linkedin: 'https://www.linkedin.com/in/samson-lam/',
-  hashtags: ['Full Stack Developer', 'Designer', 'Entrepreneur'],
+  hashtags: ['Software Development', 'Entrepreneurship', 'Innovation'],
   locale: 'en-US',
   analytics: {
     // If you want to use an analytics provider you have to add it to the
