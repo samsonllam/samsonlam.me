@@ -11,6 +11,13 @@ export default {
     height: 600,
   },
 
+  // Photo on the home page and the About page. A square JPEG, 400 x 400.
+  photo: {
+    path: "/static/images/samson-lam.jpg",
+    width: 400,
+    height: 400,
+  },
+
   nav: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about/" },

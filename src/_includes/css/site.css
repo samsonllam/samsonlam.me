@@ -102,7 +102,7 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 }
 
 /* ---------- Page head: big title, accent bar, lede ---------- */
-.head { padding: 26px 20px 28px; min-width: 0; }
+.head { --head-x: 20px; --head-bottom: 28px; padding: 26px var(--head-x) var(--head-bottom); min-width: 0; }
 .head h1 {
   margin: 0;
   font-size: clamp(2.875rem, 1.6rem + 6.2vw, 5.75rem);
@@ -115,6 +115,24 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 }
 .lone { margin-top: 20px; }
 .lone .btns { margin-top: 26px; }
+
+/* A head with the photo. The photo is a square cell in the bottom right corner.
+   The negative margins move it over the padding of the head, so its right and
+   bottom edges touch the panel border. It has its own line at the top and left.
+   --photo is the size of the picture. The wider layouts below change it. */
+.head--photo {
+  --photo: 96px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr;
+  column-gap: 16px;
+}
+.head--photo > h1 { grid-column: 1 / -1; }
+.head--photo > .head__bar, .head--photo > .lede { grid-column: 1; }
+.photo {
+  grid-column: 2; grid-row: 2 / span 2; align-self: end;
+  display: block; box-sizing: content-box; width: var(--photo); height: var(--photo);
+  margin: 0 calc(-1 * var(--head-x)) calc(-1 * var(--head-bottom)) 0;
+  border: solid var(--line); border-width: 2px 0 0 2px;
+}
 
 /* ---------- Home hero ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
@@ -266,6 +284,7 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* ---------- 720px and up ---------- */
 @media (min-width: 720px) {
   .wrap { padding-inline: 32px; }
+  .head--photo { --photo: 144px; column-gap: 24px; }
 
   /* Rows: label in the left column, text in the right column. */
   /* The h2 and the element after it share one grid row. The background draws the
@@ -296,10 +315,13 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* ---------- 900px and up ---------- */
 @media (min-width: 900px) {
   .section, .duo { margin-top: 52px; }
-  .head { padding: 44px 44px 48px; }
+  .head { --head-x: 44px; --head-bottom: 48px; padding-top: 44px; }
   .head__bar { margin-top: 26px; }
   .lede { margin-top: 22px; }
   .lone { margin-top: 32px; }
+  /* The head is narrow here: the Index or the links stand next to it. A small photo
+     leaves more room for the sentence. */
+  .head--photo { --photo: 96px; column-gap: 16px; }
 
   .hero { grid-template-columns: minmax(0, 1fr) 372px; margin-top: 32px; }
   .index { display: flex; flex-direction: column; border-left: 2px solid var(--line); }
@@ -356,4 +378,13 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .tool__links .btns { flex-direction: column; flex-wrap: nowrap; }
   .tool__links .btns li { flex: none; }
   .tool__links .btn { justify-content: space-between; }
+}
+
+/* ---------- 1100px and up ---------- */
+@media (min-width: 1100px) {
+  /* The sentence takes two lines here. The photo and its top line are as tall as
+     the accent bar, the sentence and the space around them, so the top line is
+     level with the top of the bar: 8px bar + 22px space + two lines of
+     1.35 x 1.5rem + 48px padding = 78px + 4.05rem. The picture is 2px less. */
+  .head--photo { --photo: calc(76px + 4.05rem); column-gap: 24px; }
 }

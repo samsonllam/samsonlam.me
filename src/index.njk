@@ -5,10 +5,11 @@ permalink: /
 {%- from "icons.njk" import icon -%}
 
 <section class="hero panel" aria-labelledby="hero-title">
-  <div class="head">
+  <div class="head head--photo">
     <h1 id="hero-title">{{ site.title }}</h1>
     <div class="head__bar" aria-hidden="true"></div>
     <p class="lede">{{ site.description }}</p>
+    {% include "photo.njk" %}
   </div>
   <nav class="index" aria-label="Index">
     <p class="index__cap">Index</p>

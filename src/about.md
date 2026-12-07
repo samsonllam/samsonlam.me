@@ -2,6 +2,7 @@
 layout: layouts/page.njk
 permalink: /about/
 title: About
+photo: true
 templateEngineOverride: njk,md
 ---
 

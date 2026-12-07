@@ -21,7 +21,7 @@ The test fails if a local link or image points to a file that does not exist. Fi
 
 | Path | What it holds |
 | --- | --- |
-| `src/_data/site.js` | Site title, description, URL, navigation and social links |
+| `src/_data/site.js` | Site title, description, URL, photo path, navigation and social links |
 | `src/_data/tools.js` | The list of tools shown on the home page |
 | `src/index.njk` | Home page |
 | `src/about.md` | About page |
@@ -29,7 +29,7 @@ The test fails if a local link or image points to a file that does not exist. Fi
 | `src/404.njk` | Page shown for an address that does not exist |
 | `src/_includes/layouts/` | Page layouts |
 | `src/_includes/css/site.css` | The one stylesheet. It is plain CSS. The build puts it into the head of every page |
-| `public/` | Files copied to the site root as they are: the favicons and the link preview image. `static/images/` also holds the logo and a photo. No page uses these two files |
+| `public/` | Files copied to the site root as they are: the photo, the favicon files and the link preview image. `static/images/` also holds the old logo. No page uses the logo |
 | `scripts/check-links.js` | The link check that `npm test` runs |
 | `eleventy.config.js` | Eleventy settings |
 | `netlify.toml` | Netlify build settings, headers and redirects |
@@ -65,6 +65,12 @@ Other elements, such as `### Heading`, images or tables, have no styles on this 
 
 The home page shows two paragraphs of the About page. They are copies, written in `src/index.njk`. If you change them in `src/about.md`, change them there too.
 
+## Change the photo
+
+The photo is `public/static/images/samson-lam.jpg`. The home page and the About page show it in the bottom right corner of the top panel. To replace it, save a square JPEG of 400 x 400 pixels under the same name. Remove the metadata from the file first. A photo from a phone or a camera can hold the place and the time it was taken.
+
+A page that uses `layouts/page.njk` shows the photo if its front matter has `photo: true`.
+
 ## Change the site description
 
 The description is in `src/_data/site.js`. The home page, the top of the About page and the link previews read it from there. The third line of this README is a copy.
@@ -73,7 +79,7 @@ The description is in `src/_data/site.js`. The home page, the top of the About p
 
 The colours are at the top of `src/_includes/css/site.css`, in two blocks: the first for the light theme, the second for the dark theme. To change the accent colour, change `--accent` in both blocks. Text on the accent colour uses `--on-accent`. Change it too if that text gets hard to read.
 
-The favicon files and the link preview image in `public/static/` are image files. They do not follow these colours.
+The three favicon files in `public/static/favicons/` are images of one square with a fixed colour. They do not follow these colours. `favicon.ico` and `apple-touch-icon.png` use the light accent colour, `#C2390A`. `favicon.svg` holds both accent colours as text. If you change `--accent`, edit the SVG and make the other two files again. The link preview image in `public/static/images/` is also a fixed image.
 
 ## Deploy
 

@@ -1,0 +1,4 @@
+{#- The photo of the owner. It goes last inside a ".head head--photo" block. The CSS
+    puts it in the bottom right corner. It is at the top of the page, so it has no
+    loading="lazy". -#}
+<img class="photo" src="{{ site.photo.path }}" width="{{ site.photo.width }}" height="{{ site.photo.height }}" alt="{{ site.title }}" decoding="async">

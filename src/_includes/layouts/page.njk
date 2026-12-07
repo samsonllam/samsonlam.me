@@ -3,14 +3,18 @@ layout: layouts/base.njk
 ---
 {#- A prose page: big title, a lede, the Markdown body in one panel, and the social
     links at the side. The lede is "lede" from the front matter of the page, or the
-    site description. In the body, each "## Heading" starts a labelled row. -#}
+    site description. A page with "photo: true" in its front matter shows the photo
+    in the title panel. In the body, each "## Heading" starts a labelled row. -#}
 <div class="page-grid">
 
   <div class="page-main">
-    <div class="head panel">
+    <div class="head panel{% if photo %} head--photo{% endif %}">
       <h1>{{ title }}</h1>
       <div class="head__bar" aria-hidden="true"></div>
       <p class="lede">{{ lede or site.description }}</p>
+      {%- if photo %}
+      {% include "photo.njk" %}
+      {%- endif %}
     </div>
 
     <div class="sheet panel">
