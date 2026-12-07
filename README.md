@@ -78,7 +78,7 @@ Netlify builds and hosts the site with the settings in `netlify.toml`:
 - Two headers on every path: `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`
 - Permanent redirects to the home page from addresses of the old site: `/blog`, `/tags`, `/projects` and everything under `/blog/` and `/tags/`
 
-Netlify takes the Node version from `.nvmrc`. The `NETLIFY_NEXT_PLUGIN_SKIP` setting is temporary: it keeps the Next.js Runtime plugin, left over from the old site, from failing the build, and it can be removed once that plugin is uninstalled in the Netlify UI.
+Netlify takes the Node version from `.nvmrc`.
 
 ## Licence
 
