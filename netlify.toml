@@ -1,0 +1,40 @@
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Addresses of the old site that no longer exist. These rules send them to the home page.
+# A rule matches its path with and without a slash at the end.
+# Netlify uses the first rule that matches. Every rule here has the same result,
+# so the order does not matter.
+# There is no rule for /feed.xml. The site has no feed, so that address returns 404.
+
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/tags"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/projects"
+  to = "/"
+  status = 301

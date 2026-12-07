@@ -1,0 +1,74 @@
+{%- set pageTitle = (title + " | " + site.title) if title else site.title -%}
+{%- set pageDescription = description or site.description -%}
+{#- Marks the nav link that points to this page. -#}
+{%- macro current(href, url) -%}
+  {%- if url == href %} aria-current="page"{% endif -%}
+{%- endmacro -%}
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDescription }}">
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- else %}
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{%- endif %}
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ title or site.title }}">
+<meta property="og:description" content="{{ pageDescription }}">
+<meta property="og:type" content="website">
+{%- if not noindex %}
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+{%- endif %}
+<meta property="og:image" content="{{ site.url }}{{ site.socialImage.path }}">
+<meta property="og:image:width" content="{{ site.socialImage.width }}">
+<meta property="og:image:height" content="{{ site.socialImage.height }}">
+<meta property="og:image:alt" content="{{ site.title }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/favicons/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/favicons/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/static/favicons/apple-touch-icon.png">
+<style>{% inlineCss %}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>{{ site.title }}</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {%- for item in site.nav %}
+        <li><a href="{{ item.href }}"{{ current(item.href, page.url) }}>{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+{{ content | safe }}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__in">
+    <p class="site-footer__name">{{ site.title }}</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <ul class="foot-links">
+        {%- for item in site.nav %}
+        <li><a href="{{ item.href }}"{{ current(item.href, page.url) }}>{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+      <ul class="foot-links">
+        {%- for item in site.social %}
+        <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+title: Page not found
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{%- from "icons.njk" import icon -%}
+
+<div class="head panel lone">
+  <h1>Page not found</h1>
+  <div class="head__bar" aria-hidden="true"></div>
+  <p class="lede">There is no page at this address.</p>
+  <ul class="btns">
+    <li>
+      <a class="btn btn--solid" href="/">
+        <span>Go to the home page</span>
+        {{ icon("right") }}
+      </a>
+    </li>
+  </ul>
+</div>

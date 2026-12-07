@@ -1,23 +1,91 @@
-![SamsonBlog](https://socialify.git.ci/samsonllam/SamsonBlog/image?font=Inter&forks=1&issues=1&language=1&name=1&owner=1&pattern=Plus&pulls=1&stargazers=1&theme=Dark)
+# samsonlam.me
 
-# Samson Blog
+I build open source tools with AI, one at a time, and I post how each one goes.
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/975049d3-e32b-4636-8dee-68714a3faee2/deploy-status)](https://app.netlify.com/sites/samsonlam/deploys)
+This repo is the source of <https://samsonlam.me>. It is a static site built with [Eleventy](https://www.11ty.dev/). The built pages contain no JavaScript and load nothing from other hosts.
 
-This a personal blog and portfolio website.
+## Run it
 
-# Tech Stack
+Use Node 24, the version in `.nvmrc`.
 
-![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
-![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=for-the-badge&logo=netlify&logoColor=#00C7B7)
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
-![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![SASS](https://img.shields.io/badge/SASS-hotpink.svg?style=for-the-badge&logo=SASS&logoColor=white)
-![Yarn](https://img.shields.io/badge/yarn-%232C8EBB.svg?style=for-the-badge&logo=yarn&logoColor=white)
+```sh
+npm install
+npm run dev     # local server that rebuilds when a file changes
+npm run build   # empties _site/ and writes the site to it
+npm test        # builds the site, then checks the links and images in _site/ and the sitemap
+```
 
-# Credit
+The test fails if a local link or image points to a file that does not exist. File names must match letter case exactly. The test also fails if a page has no CSS, or if `sitemap.xml` does not list exactly the pages that have no `noindex` tag. A page with `noindex: true` in its front matter gets that tag, and the sitemap leaves it out.
 
-[Tailwind nextjs starter blog template](https://github.com/timlrx/tailwind-nextjs-starter-blog) © [timlrx](https://www.timlrx.com/)
+## Where things are
+
+| Path | What it holds |
+| --- | --- |
+| `src/_data/site.js` | Site title, description, URL, navigation and social links |
+| `src/_data/tools.js` | The list of tools shown on the home page |
+| `src/index.njk` | Home page |
+| `src/about.md` | About page |
+| `src/sitemap.njk` | `/sitemap.xml` |
+| `src/404.njk` | Page shown for an address that does not exist |
+| `src/_includes/layouts/` | Page layouts |
+| `src/_includes/css/site.css` | The one stylesheet. It is plain CSS. The build puts it into the head of every page |
+| `public/` | Files copied to the site root as they are: the favicons and the link preview image. `static/images/` also holds the logo and a photo. No page uses these two files |
+| `scripts/check-links.js` | The link check that `npm test` runs |
+| `eleventy.config.js` | Eleventy settings |
+| `netlify.toml` | Netlify build settings, headers and redirects |
+
+## Add a tool
+
+Add one entry at the end of `src/_data/tools.js` with the next number:
+
+```js
+{
+  number: 3,
+  name: "tool-name",
+  description: "One or two sentences that say what the tool does.",
+  links: [{ label: "GitHub", href: "https://github.com/samsonllam/tool-name" }],
+},
+```
+
+The home page builds one panel for each entry. The first link is shown as the main button.
+
+The About page does not read this file. To show the tool there, add these lines to `src/about.md`: `{% toolTag 3 %}` and a paragraph in the Tools section, and one link line in the Links section.
+
+## Change the About page
+
+The text is in `src/about.md`. The page layout has styles for these Markdown elements:
+
+- `## Heading`: starts a new row with the heading as its label
+- Paragraphs
+- Lists with bullets or numbers
+- A list with links in it: shown as rows of links. Use it when each item is one link
+- `{% toolTag 1 %}`: the small "Tool #1" tag
+
+Other elements, such as `### Heading`, images or tables, have no styles on this page.
+
+The home page shows two paragraphs of the About page. They are copies, written in `src/index.njk`. If you change them in `src/about.md`, change them there too.
+
+## Change the site description
+
+The description is in `src/_data/site.js`. The home page, the top of the About page and the link previews read it from there. The third line of this README is a copy.
+
+## Change the colours
+
+The colours are at the top of `src/_includes/css/site.css`, in two blocks: the first for the light theme, the second for the dark theme. To change the accent colour, change `--accent` in both blocks. Text on the accent colour uses `--on-accent`. Change it too if that text gets hard to read.
+
+The favicon files and the link preview image in `public/static/` are image files. They do not follow these colours.
+
+## Deploy
+
+Netlify builds and hosts the site. It reads these settings from `netlify.toml`:
+
+- Build command: `npm run build`
+- Publish directory: `_site`
+- Two headers on every path: `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`
+- Redirects to the home page from addresses of the old site that no longer exist: `/blog`, `/tags`, `/projects` and everything under `/blog/` and `/tags/`
+
+Netlify takes the Node version from `.nvmrc`.
+
+## Licence
+
+The code in this repo is under the MIT licence. See `LICENSE`. The licence does not cover the text of the pages, the logo or the photo.

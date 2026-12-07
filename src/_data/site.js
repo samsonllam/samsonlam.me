@@ -1,0 +1,29 @@
+export default {
+  title: "Samson Lam",
+  description: "I build open source tools with AI, one at a time, and I post how each one goes.",
+  url: "https://samsonlam.me",
+  language: "en",
+
+  // Image for link previews on other sites. 1200 x 600.
+  socialImage: {
+    path: "/static/images/twitter-card.png",
+    width: 1200,
+    height: 600,
+  },
+
+  nav: [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about/" },
+  ],
+
+  social: [
+    { label: "GitHub", handle: "samsonllam", href: "https://github.com/samsonllam" },
+    {
+      label: "LinkedIn",
+      handle: "samson-fp-lam",
+      href: "https://www.linkedin.com/in/samson-fp-lam/",
+    },
+    { label: "X", handle: "samsonfp", href: "https://x.com/samsonfp" },
+    { label: "YouTube", handle: "@SamsonCodes", href: "https://www.youtube.com/@SamsonCodes" },
+  ],
+};
