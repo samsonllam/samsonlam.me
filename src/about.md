@@ -1,0 +1,37 @@
+---
+layout: layouts/page.njk
+permalink: /about/
+title: About
+photo: true
+templateEngineOverride: njk,md
+---
+
+## Tools
+
+{% toolTag 1 %}
+
+Tool #1 is hk-open-data-skills. It is a set of 11 agent skills that teach an AI agent to query Hong Kong's public open data, such as weather, buses, MTR, parking and A&E waiting times. I put it on GitHub in February 2026 and released v1.0.0 in December 2026.
+
+{% toolTag 2 %}
+
+Tool #2 is fgakit. It is a Google Docs-style sharing UI for React that runs on OpenFGA or SpiceDB. I launched it in December 2026 with zero users. I am giving it 8 weeks to find out if anyone needs it, and I will post the numbers on LinkedIn.
+
+For fgakit, I wrote the spec and made the design decisions. AI coding agents wrote most of the code, against tests that run on real OpenFGA and SpiceDB.
+
+## Background
+
+I studied Computer Science at The University of Hong Kong and have worked as a software engineer since 2020, in Hong Kong and in Canada. I work as a tech lead now, and I have always worked remotely.
+
+Between 2016 and 2020 I received 30 honors and awards, most of them from hackathons and competitions. The full list is on [my LinkedIn profile](https://www.linkedin.com/in/samson-fp-lam/).
+
+At university I built a tool that helped classmates find exam papers. I built it once and did not continue. AI has made building tools much easier, so I am building them again.
+
+## Why
+
+I want to show that one person with one computer and AI can build their own things, from anywhere in the world.
+
+## Links
+
+- [hk-open-data-skills on GitHub](https://github.com/samsonllam/hk-open-data-skills)
+- [fgakit on GitHub](https://github.com/samsonllam/fgakit)
+- [Try fgakit in your browser (simulated engine)](https://samsonllam.github.io/fgakit/demo/)

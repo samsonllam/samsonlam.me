@@ -1,0 +1,17 @@
+{%- from "icons.njk" import icon -%}
+<section aria-labelledby="elsewhere-title">
+  <div class="section-head"><h2 id="elsewhere-title" class="plate">Elsewhere</h2></div>
+  <div class="panel">
+    <ul class="out">
+      {%- for item in site.social %}
+      <li>
+        <a href="{{ item.href }}">
+          <span class="out__name">{{ item.label }}</span>
+          <span class="out__id">{{ item.handle }}</span>
+          {{ icon("out") }}
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

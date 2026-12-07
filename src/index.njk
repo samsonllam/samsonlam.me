@@ -1,0 +1,81 @@
+---
+layout: layouts/base.njk
+permalink: /
+---
+{%- from "icons.njk" import icon -%}
+
+<section class="hero panel" aria-labelledby="hero-title">
+  <div class="head head--photo">
+    <h1 id="hero-title">{{ site.title }}</h1>
+    <div class="head__bar" aria-hidden="true"></div>
+    <p class="lede">{{ site.description }}</p>
+    {% include "photo.njk" %}
+  </div>
+  <nav class="index" aria-label="Index">
+    <p class="index__cap">Index</p>
+    <ul>
+      {%- for tool in tools %}
+      <li>
+        <a href="#tool-{{ tool.number }}">
+          <span class="chip"><span class="vh">Tool </span>#{{ tool.number }}</span>
+          <span class="index__name">{{ tool.name }}</span>
+          {{ icon("down", 16) }}
+        </a>
+      </li>
+      {%- endfor %}
+      <li>
+        <a href="/about/">
+          <span class="index__plain">About</span>
+          {{ icon("right", 16) }}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</section>
+
+<section id="tools" class="section" aria-labelledby="tools-title">
+  <div class="section-head"><h2 id="tools-title" class="plate">Tools</h2></div>
+  {%- for tool in tools %}
+
+  <article class="tool panel" id="tool-{{ tool.number }}" aria-labelledby="tool-{{ tool.number }}-name">
+    <p class="tool__rail" aria-hidden="true"><span class="tool__word">Tool</span><span class="tool__num">#{{ tool.number }}</span></p>
+    <div class="tool__body">
+      <h3 id="tool-{{ tool.number }}-name" class="tool__name"><span class="vh">Tool #{{ tool.number }}: </span>{{ tool.name }}</h3>
+      <p class="tool__desc">{{ tool.description }}</p>
+    </div>
+    <div class="tool__links">
+      <ul class="btns">
+        {%- for link in tool.links %}
+        <li>
+          <a class="btn{% if loop.first %} btn--solid{% endif %}" href="{{ link.href }}">
+            <span>{% if loop.first %}<span class="vh">{{ tool.name }} on </span>{% endif %}{{ link.label }}</span>
+            {{ icon("out") }}
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </article>
+  {%- endfor %}
+</section>
+
+<div class="duo">
+  <section aria-labelledby="about-title">
+    <div class="section-head"><h2 id="about-title" class="plate">About</h2></div>
+    <div class="panel blurb">
+      {#- These two paragraphs are copied word for word from src/about.md. Change them there first. #}
+      <p>At university I built a tool that helped classmates find exam papers. I built it once and did not continue. AI has made building tools much easier, so I am building them again.</p>
+      <p>I want to show that one person with one computer and AI can build their own things, from anywhere in the world.</p>
+      <ul class="btns">
+        <li>
+          <a class="btn" href="/about/">
+            <span>Read the full About page</span>
+            {{ icon("right") }}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  {% include "elsewhere.njk" %}
+</div>

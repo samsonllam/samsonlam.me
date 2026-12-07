@@ -1,0 +1,9 @@
+{#- Small arrow icons. name: "out" (leaves the site), "right" (another page), "down" (same page). -#}
+{%- macro icon(name, size=14) -%}
+<svg class="ico" viewBox="0 0 16 16" width="{{ size }}" height="{{ size }}" aria-hidden="true" focusable="false"><path d="
+{%- if name == "right" -%}M2.5 8H13M8.5 3.5 13 8l-4.5 4.5
+{%- elif name == "down" -%}M8 2.5v10.5M3.5 8.5 8 13l4.5-4.5
+{%- else -%}M5 3.5h7.5V11M12.5 3.5l-9 9
+{%- endif -%}
+" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+{%- endmacro -%}
