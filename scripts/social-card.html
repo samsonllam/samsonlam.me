@@ -1,0 +1,58 @@
+<!-- The link preview image is a screenshot of this page, 1200 x 630. The three texts in it (the site title, "samsonlam.me" and the description) are copies of src/_data/site.js. The colours are copies of the light theme in src/_includes/css/site.css. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview image</title>
+<style>
+:root {
+  --wall: #ECEDE8;
+  --dot: #D2D4CD;
+  --panel: #FBFBF9;
+  --ink: #14161A;
+  --muted: #50555B;
+  --line: #14161A;
+  --accent: #C2390A;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body {
+  padding: 44px;
+  background-color: var(--wall);
+  background-image: radial-gradient(circle, var(--dot) 1.4px, transparent 2px);
+  /* 3px down: the rows of dots then end as far from the bottom edge as they start from the top edge. */
+  background-size: 24px 24px; background-position: 0 3px;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+.panel {
+  position: relative; width: 100%; height: 100%; padding: 60px 60px 0;
+  background: var(--panel); border: 3px solid var(--line);
+}
+.brand {
+  display: flex; align-items: center; gap: 14px;
+  font: 700 22px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.brand__mark { width: 22px; height: 22px; background: var(--accent); }
+h1 { margin-top: 38px; font-size: 132px; line-height: 1; font-weight: 800; letter-spacing: -0.045em; }
+.bar { width: 110px; height: 12px; margin-top: 38px; background: var(--accent); }
+p { max-width: 700px; margin-top: 34px; font-size: 38px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
+/* The photo is a square cell in the bottom right corner, with a line on its top and left. */
+.photo {
+  position: absolute; right: 0; bottom: 0; display: block; width: 280px; height: 280px;
+  border-top: 3px solid var(--line); border-left: 3px solid var(--line);
+}
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="brand"><span class="brand__mark"></span>samsonlam.me</div>
+  <h1>Samson Lam</h1>
+  <div class="bar"></div>
+  <p>I build open source tools with AI, one at a time, and I post how each one goes.</p>
+  <img class="photo" src="../public/static/images/samson-lam.jpg" alt="">
+</div>
+</body>
+</html>

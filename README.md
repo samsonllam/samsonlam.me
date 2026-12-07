@@ -1,42 +1,43 @@
+[![Samson Lam](public/static/images/social-card.png)](https://samsonlam.me)
+
 # samsonlam.me
 
-I build open source tools with AI, one at a time, and I post how each one goes.
+This repo is the source of [samsonlam.me](https://samsonlam.me), a static site built with [Eleventy](https://www.11ty.dev/). The built pages ship no JavaScript and load nothing from other hosts.
 
-This repo is the source of <https://samsonlam.me>. It is a static site built with [Eleventy](https://www.11ty.dev/). The built pages contain no JavaScript and load nothing from other hosts.
-
-## Run it
+## Development
 
 Use Node 24, the version in `.nvmrc`.
 
 ```sh
 npm install
-npm run dev     # local server that rebuilds when a file changes
-npm run build   # empties _site/ and writes the site to it
-npm test        # builds the site, then checks the links and images in _site/ and the sitemap
+npm run dev     # local server, rebuilds when a file changes
+npm run build   # empties _site/ and builds the site into it
+npm test        # builds, then checks the output in _site/
 ```
 
-The test fails if a local link or image points to a file that does not exist. File names must match letter case exactly. The test also fails if a page has no CSS, or if `sitemap.xml` does not list exactly the pages that have no `noindex` tag. A page with `noindex: true` in its front matter gets that tag, and the sitemap leaves it out.
+`npm test` fails if a local link or image points to a file that does not exist, and it compares file names by exact letter case. It also fails if a page contains a script or loads something from another host, or if `sitemap.xml` does not list exactly the pages that have no `noindex` tag.
 
-## Where things are
+## Project structure
 
-| Path | What it holds |
+| Path | Contents |
 | --- | --- |
-| `src/_data/site.js` | Site title, description, URL, photo path, navigation and social links |
-| `src/_data/tools.js` | The list of tools shown on the home page |
-| `src/index.njk` | Home page |
-| `src/about.md` | About page |
-| `src/sitemap.njk` | `/sitemap.xml` |
-| `src/404.njk` | Page shown for an address that does not exist |
-| `src/_includes/layouts/` | Page layouts |
-| `src/_includes/css/site.css` | The one stylesheet. It is plain CSS. The build puts it into the head of every page |
-| `public/` | Files copied to the site root as they are: the photo, the favicon files and the link preview image. `static/images/` also holds the old logo. No page uses the logo |
-| `scripts/check-links.js` | The link check that `npm test` runs |
-| `eleventy.config.js` | Eleventy settings |
+| `src/_data/site.js` | Title, description, URL, photo, navigation and social links |
+| `src/_data/tools.js` | The tools listed on the home page |
+| `src/index.njk`, `src/about.md` | Home page and About page |
+| `src/404.njk`, `src/sitemap.njk` | Not-found page and `/sitemap.xml` |
+| `src/_includes/layouts/` | `base.njk` wraps every HTML page; `page.njk` is the layout for prose pages such as About |
+| `src/_includes/css/site.css` | The one stylesheet, plain CSS, inlined into every page |
+| `public/` | Copied to the site root as is: the photo, the favicons, the link preview image and an unused logo |
+| `scripts/check-links.js` | The check that `npm test` runs |
+| `scripts/social-card.html` | The page the link preview image is rendered from |
+| `eleventy.config.js` | Eleventy configuration |
 | `netlify.toml` | Netlify build settings, headers and redirects |
 
-## Add a tool
+## Common changes
 
-Add one entry at the end of `src/_data/tools.js` with the next number:
+### Add a tool
+
+Add an entry at the end of `src/_data/tools.js` with the next number:
 
 ```js
 {
@@ -47,51 +48,38 @@ Add one entry at the end of `src/_data/tools.js` with the next number:
 },
 ```
 
-The home page builds one panel for each entry. The first link is shown as the main button.
+The home page renders one panel per entry and shows the first link as the main button. The About page does not read this file, so add the tool to the Tools and Links sections of `src/about.md` by hand as well.
 
-The About page does not read this file. To show the tool there, add these lines to `src/about.md`: `{% toolTag 3 %}` and a paragraph in the Tools section, and one link line in the Links section.
+### Edit the About text
 
-## Change the About page
+The text is in `src/about.md`. Each `## Heading` starts a labelled row, and `{% toolTag 1 %}` prints the small "Tool #1" tag. The home page shows two paragraphs of this text, copied by hand into `src/index.njk`, so change them in both files.
 
-The text is in `src/about.md`. The page layout has styles for these Markdown elements:
+### Change the description or the photo
 
-- `## Heading`: starts a new row with the heading as its label
-- Paragraphs
-- Lists with bullets or numbers
-- A list with links in it: shown as rows of links. Use it when each item is one link
-- `{% toolTag 1 %}`: the small "Tool #1" tag
+The description is in `src/_data/site.js`. The photo is `public/static/images/samson-lam.jpg`, a 400 x 400 JPEG. Replace it with a file of the same name and size, and strip its metadata before you commit it.
 
-Other elements, such as `### Heading`, images or tables, have no styles on this page.
+The link preview image shows both, so render it again after either change. It is a screenshot of `scripts/social-card.html`, which loads the photo from `public/` but holds its own copy of the description. Update that copy, then run this from the repo root on a Mac with Chrome:
 
-The home page shows two paragraphs of the About page. They are copies, written in `src/index.njk`. If you change them in `src/about.md`, change them there too.
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+  --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 \
+  --screenshot=public/static/images/social-card.png scripts/social-card.html
+```
 
-## Change the photo
+### Change colours
 
-The photo is `public/static/images/samson-lam.jpg`. The home page and the About page show it in the bottom right corner of the top panel. To replace it, save a square JPEG of 400 x 400 pixels under the same name. Remove the metadata from the file first. A photo from a phone or a camera can hold the place and the time it was taken.
+The colour tokens are in two blocks at the top of `src/_includes/css/site.css`: the light theme first, then the dark theme. To change the accent, set `--accent` in both blocks and check that text in `--on-accent` is still readable on it. The favicons in `public/static/favicons/` and the link preview image are fixed images and do not follow the tokens. `scripts/social-card.html` has its own copy of the light theme colours, so change them there too and render the image again.
 
-A page that uses `layouts/page.njk` shows the photo if its front matter has `photo: true`.
+## Deployment
 
-## Change the site description
+Netlify builds and hosts the site with the settings in `netlify.toml`:
 
-The description is in `src/_data/site.js`. The home page, the top of the About page and the link previews read it from there. The third line of this README is a copy.
-
-## Change the colours
-
-The colours are at the top of `src/_includes/css/site.css`, in two blocks: the first for the light theme, the second for the dark theme. To change the accent colour, change `--accent` in both blocks. Text on the accent colour uses `--on-accent`. Change it too if that text gets hard to read.
-
-The three favicon files in `public/static/favicons/` are images of one square with a fixed colour. They do not follow these colours. `favicon.ico` and `apple-touch-icon.png` use the light accent colour, `#C2390A`. `favicon.svg` holds both accent colours as text. If you change `--accent`, edit the SVG and make the other two files again. The link preview image in `public/static/images/` is also a fixed image.
-
-## Deploy
-
-Netlify builds and hosts the site. It reads these settings from `netlify.toml`:
-
-- Build command: `npm run build`
-- Publish directory: `_site`
+- Build command `npm run build`, publish directory `_site`
 - Two headers on every path: `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`
-- Redirects to the home page from addresses of the old site that no longer exist: `/blog`, `/tags`, `/projects` and everything under `/blog/` and `/tags/`
+- Permanent redirects to the home page from addresses of the old site: `/blog`, `/tags`, `/projects` and everything under `/blog/` and `/tags/`
 
-Netlify takes the Node version from `.nvmrc`.
+Netlify takes the Node version from `.nvmrc`. The `NETLIFY_NEXT_PLUGIN_SKIP` setting is temporary: it keeps the Next.js Runtime plugin, left over from the old site, from failing the build, and it can be removed once that plugin is uninstalled in the Netlify UI.
 
 ## Licence
 
-The code in this repo is under the MIT licence. See `LICENSE`. The licence does not cover the text of the pages, the logo or the photo.
+The code in this repo is under the MIT licence; see [`LICENSE`](LICENSE). The licence does not cover the text of the pages, the logo or the photo.

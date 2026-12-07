@@ -4,11 +4,12 @@ export default {
   url: "https://samsonlam.me",
   language: "en",
 
-  // Image for link previews on other sites. 1200 x 600.
+  // Image for link previews on other sites. 1200 x 630.
+  // It is a screenshot of scripts/social-card.html.
   socialImage: {
-    path: "/static/images/twitter-card.png",
+    path: "/static/images/social-card.png",
     width: 1200,
-    height: 600,
+    height: 630,
   },
 
   // Photo on the home page and the About page. A square JPEG, 400 x 400.
