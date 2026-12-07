@@ -2,6 +2,12 @@
   command = "npm run build"
   publish = "_site"
 
+# Temporary. The Netlify project still has the Next.js Runtime plugin from the old site.
+# The plugin fails the build because this site is not a Next.js site. This setting tells it to do nothing.
+# Remove these lines after the plugin is uninstalled in the Netlify UI.
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
 [[headers]]
   for = "/*"
   [headers.values]
