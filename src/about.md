@@ -10,7 +10,7 @@ templateEngineOverride: njk,md
 
 {% toolTag 1 %}
 
-Tool #1 is hk-open-data-skills. It is a set of 11 agent skills that teach an AI agent to query Hong Kong's public open data, such as weather, buses, MTR, parking and A&E waiting times. I put it on GitHub in February 2026 and released v1.0.0 in December 2026.
+Tool #1 is hk-open-data-skills. It is a set of 28 agent skills that teach an AI agent to query Hong Kong's public open data, such as weather, buses, MTR, parking and A&E waiting times. I put it on GitHub in February 2026 and released v1.0.0 in December 2026.
 
 {% toolTag 2 %}
 
@@ -20,11 +20,11 @@ For fgakit, I wrote the spec and made the design decisions. AI coding agents wro
 
 ## Background
 
-I studied Computer Science at The University of Hong Kong and have worked as a software engineer since 2020, in Hong Kong and in Canada. I work as a tech lead now, and I have always worked remotely.
+I studied Computer Science at The University of Hong Kong and have worked as a software engineer since 2020, in Hong Kong and in Canada. I have done quant work throughout. In recent years I have been a tech lead in crypto, building a bank-grade wallet platform that manages money. I have always worked remotely.
 
 Between 2016 and 2020 I received 30 honors and awards, most of them from hackathons and competitions. The full list is on [my LinkedIn profile](https://www.linkedin.com/in/samson-fp-lam/).
 
-At university I built a tool that helped classmates find exam papers. I built it once and did not continue. AI has made building tools much easier, so I am building them again.
+At university I built a tool that helped classmates find exam papers. I built it once and did not build more, because I was entering two to three competitions a month. My workload is lighter now and AI has made building tools much easier, so I am building them again.
 
 ## Why
 

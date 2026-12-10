@@ -6,7 +6,7 @@ export default [
     number: 1,
     name: "hk-open-data-skills",
     description:
-      "11 agent skills that teach an AI agent to query Hong Kong's public open data, such as weather, buses, MTR, parking and A&E waiting times. No API key and no server needed.",
+      "28 agent skills that teach an AI agent to query Hong Kong's public open data, such as weather, buses, MTR, parking and A&E waiting times. No API key and no server needed.",
     links: [{ label: "GitHub", href: "https://github.com/samsonllam/hk-open-data-skills" }],
   },
   {
