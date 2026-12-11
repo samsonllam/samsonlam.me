@@ -21,4 +21,17 @@ export default [
       },
     ],
   },
+  {
+    number: 3,
+    name: "claude-agent-sentry",
+    description:
+      "A package that sends Claude Agent SDK runs to Sentry as agent traces. Every model call, tool call and subagent becomes a span, with tokens and cost. It is a community package, not affiliated with Sentry or Anthropic.",
+    links: [
+      { label: "GitHub", href: "https://github.com/samsonllam/claude-agent-sentry" },
+      {
+        label: "Read the write-up on DEV",
+        href: "https://dev.to/samsonllam/sentry-had-no-tracing-for-the-claude-agent-sdk-i-built-it-and-the-traces-caught-my-agent-passing-3kj3",
+      },
+    ],
+  },
 ];
