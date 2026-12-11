@@ -20,9 +20,7 @@ For fgakit, I wrote the spec and made the design decisions. AI coding agents wro
 
 {% toolTag 3 %}
 
-Tool #3 is claude-agent-sentry. It sends Claude Agent SDK runs to Sentry as agent traces: every model call, tool call and subagent becomes a span, with tokens and cost. I built it in December 2026 for Sentry's agent tracing challenge on DEV, because Sentry's JavaScript SDK has no instrumentation for that SDK. It is a community package, not affiliated with Sentry or Anthropic, and it is not on npm yet.
-
-I debugged it with its own traces. They showed one model request in every run that never appears in the SDK's message stream: the request that writes the session title. The write-up with the Sentry screenshots is [on DEV](https://dev.to/samsonllam/sentry-had-no-tracing-for-the-claude-agent-sdk-i-built-it-and-the-traces-caught-my-agent-passing-3kj3).
+Tool #3 is claude-agent-sentry. It sends Claude Agent SDK runs to Sentry as agent traces, with tokens and cost. I built it in December 2026 for Sentry's agent tracing challenge on DEV. It is a community package, not affiliated with Sentry or Anthropic.
 
 ## Background
 
